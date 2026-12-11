@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "131fb253326959ae82f1",
+  "position": {
+    "x": 20.0,
+    "y": 125,
+    "z": 43000,
+    "width": 1228.0,
+    "height": 325,
+    "tabOrder": 43000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "ml_metrics.method",
+              "nativeQueryRef": "method"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "M9 Precision"
+                }
+              },
+              "queryRef": "ml_metrics.M9 Precision",
+              "nativeQueryRef": "M9 Precision"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "M9 Recall"
+                }
+              },
+              "queryRef": "ml_metrics.M9 Recall",
+              "nativeQueryRef": "M9 Recall"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "M9 F1"
+                }
+              },
+              "queryRef": "ml_metrics.M9 F1",
+              "nativeQueryRef": "M9 F1"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ml_metrics"
+                  }
+                },
+                "Property": "method"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Synthetic holdout metrics'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

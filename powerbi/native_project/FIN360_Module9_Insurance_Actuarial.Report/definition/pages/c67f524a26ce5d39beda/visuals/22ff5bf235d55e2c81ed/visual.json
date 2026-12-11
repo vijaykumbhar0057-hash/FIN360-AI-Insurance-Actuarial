@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "22ff5bf235d55e2c81ed",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 32000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 32000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "treaty"
+                }
+              },
+              "queryRef": "treaties.treaty",
+              "nativeQueryRef": "treaty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "premium"
+                }
+              },
+              "queryRef": "treaties.premium",
+              "nativeQueryRef": "premium"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "claims"
+                }
+              },
+              "queryRef": "treaties.claims",
+              "nativeQueryRef": "claims"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "expenses"
+                }
+              },
+              "queryRef": "treaties.expenses",
+              "nativeQueryRef": "expenses"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "profit"
+                }
+              },
+              "queryRef": "treaties.profit",
+              "nativeQueryRef": "profit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "combined_ratio"
+                }
+              },
+              "queryRef": "treaties.combined_ratio",
+              "nativeQueryRef": "combined_ratio"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Illustrative quota share; ceding commission included'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

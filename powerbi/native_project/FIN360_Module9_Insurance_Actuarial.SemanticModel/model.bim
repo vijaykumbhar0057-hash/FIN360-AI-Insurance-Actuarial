@@ -1,0 +1,2072 @@
+{
+  "name": "FIN360_Module9_Insurance_Actuarial",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "history",
+        "lineageTag": "ffbd556f-700a-5fb8-a28c-5c76e0c12f7a",
+        "columns": [
+          {
+            "name": "company",
+            "dataType": "string",
+            "sourceColumn": "company",
+            "summarizeBy": "none",
+            "lineageTag": "8fb2a3cd-91a8-5422-80f6-cbe1b8251032"
+          },
+          {
+            "name": "period",
+            "dataType": "string",
+            "sourceColumn": "period",
+            "summarizeBy": "none",
+            "lineageTag": "90a9c4e0-4387-5638-ac70-18545316aaa2"
+          },
+          {
+            "name": "premium_cr",
+            "dataType": "double",
+            "sourceColumn": "premium_cr",
+            "summarizeBy": "none",
+            "lineageTag": "7bd45149-91f5-5a42-881f-1bec8613443d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "pbt_cr",
+            "dataType": "double",
+            "sourceColumn": "pbt_cr",
+            "summarizeBy": "none",
+            "lineageTag": "c8a72787-1229-5a6f-9171-749b6b440060",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "pat_cr",
+            "dataType": "double",
+            "sourceColumn": "pat_cr",
+            "summarizeBy": "none",
+            "lineageTag": "5c7a8921-a646-50f2-b8b1-f69693bdffaa",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "combined_ratio",
+            "dataType": "double",
+            "sourceColumn": "combined_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "0b86be13-774a-5497-89b7-95263230c92f",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "solvency_ratio",
+            "dataType": "double",
+            "sourceColumn": "solvency_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "b0011f79-0aad-59e7-8a33-0b82cad98959",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "vnb_cr",
+            "dataType": "double",
+            "sourceColumn": "vnb_cr",
+            "summarizeBy": "none",
+            "lineageTag": "1384461e-f17f-55f4-9281-acd04ab10de5",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "vnb_margin",
+            "dataType": "double",
+            "sourceColumn": "vnb_margin",
+            "summarizeBy": "none",
+            "lineageTag": "4002adcc-e133-5222-b190-e4308fb911ca",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expense_ratio",
+            "dataType": "double",
+            "sourceColumn": "expense_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "20c333f1-5c51-51ee-bf29-0bded6c03359",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "persistency13",
+            "dataType": "double",
+            "sourceColumn": "persistency13",
+            "summarizeBy": "none",
+            "lineageTag": "0dbe2b26-abd5-5bc0-985c-e4e8f9b9b5f0",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "persistency61",
+            "dataType": "double",
+            "sourceColumn": "persistency61",
+            "summarizeBy": "none",
+            "lineageTag": "5488a30e-b4e0-5fcd-8fc5-6108dabdce0c",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "source_id",
+            "dataType": "string",
+            "sourceColumn": "source_id",
+            "summarizeBy": "none",
+            "lineageTag": "99ff6736-180b-584b-8298-74c36ce087ff"
+          },
+          {
+            "name": "basis",
+            "dataType": "string",
+            "sourceColumn": "basis",
+            "summarizeBy": "none",
+            "lineageTag": "d02003c8-2c41-5076-99d8-ce95d884bd77"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Lombard premium",
+            "expression": "CALCULATE(MAX('history'[premium_cr]), 'history'[company] = \"ICICI Lombard\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "2aa865aa-6ffd-505b-a6d6-874d75e73df4"
+          },
+          {
+            "name": "M9 Lombard combined",
+            "expression": "CALCULATE(MAX('history'[combined_ratio]), 'history'[company] = \"ICICI Lombard\")",
+            "formatString": "0.00%",
+            "lineageTag": "141990ed-1e1d-512e-aa38-2a81c587a813"
+          },
+          {
+            "name": "M9 LIC premium",
+            "expression": "CALCULATE(MAX('history'[premium_cr]), 'history'[company] = \"LIC\")",
+            "formatString": "#,##0",
+            "lineageTag": "8076a940-9d69-56ec-b57f-9d37c2c16b85"
+          },
+          {
+            "name": "M9 LIC VNB",
+            "expression": "CALCULATE(MAX('history'[vnb_cr]), 'history'[company] = \"LIC\")",
+            "formatString": "#,##0",
+            "lineageTag": "f957326f-f1ff-57a2-85b3-39a82493092f"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "history",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\history.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"premium_cr\", \"pbt_cr\", \"pat_cr\", \"combined_ratio\", \"solvency_ratio\", \"vnb_cr\", \"vnb_margin\", \"expense_ratio\", \"persistency13\", \"persistency61\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"company\", type text}, {\"period\", type text}, {\"premium_cr\", type number}, {\"pbt_cr\", type number}, {\"pat_cr\", type number}, {\"combined_ratio\", type number}, {\"solvency_ratio\", type number}, {\"vnb_cr\", type number}, {\"vnb_margin\", type number}, {\"expense_ratio\", type number}, {\"persistency13\", type number}, {\"persistency61\", type number}, {\"source_id\", type text}, {\"basis\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"company\", \"period\", \"premium_cr\", \"pbt_cr\", \"pat_cr\", \"combined_ratio\", \"solvency_ratio\", \"vnb_cr\", \"vnb_margin\", \"expense_ratio\", \"persistency13\", \"persistency61\", \"source_id\", \"basis\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "industry",
+        "lineageTag": "9e440cdb-6b77-5676-a354-ea63555b63b0",
+        "columns": [
+          {
+            "name": "period",
+            "dataType": "string",
+            "sourceColumn": "period",
+            "summarizeBy": "none",
+            "lineageTag": "6e6de91f-d397-59a0-9695-061ffcaa03fd"
+          },
+          {
+            "name": "metric",
+            "dataType": "string",
+            "sourceColumn": "metric",
+            "summarizeBy": "none",
+            "lineageTag": "9b12cf95-3551-5d21-9e5f-26ae9807aa94"
+          },
+          {
+            "name": "value",
+            "dataType": "double",
+            "sourceColumn": "value",
+            "summarizeBy": "none",
+            "lineageTag": "efa7fca1-8611-546f-8fa0-d5655acfd602",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "unit",
+            "dataType": "string",
+            "sourceColumn": "unit",
+            "summarizeBy": "none",
+            "lineageTag": "23b0b3ef-8e08-5b32-a5c3-e1222040d189"
+          },
+          {
+            "name": "source_id",
+            "dataType": "string",
+            "sourceColumn": "source_id",
+            "summarizeBy": "none",
+            "lineageTag": "a562ba21-4ee5-5516-86ef-4710c33b6d02"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "industry",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\industry.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"value\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"period\", type text}, {\"metric\", type text}, {\"value\", type number}, {\"unit\", type text}, {\"source_id\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"period\", \"metric\", \"value\", \"unit\", \"source_id\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "growth",
+        "lineageTag": "5cae8de7-b97f-55c4-bda9-3a83afc55c7b",
+        "columns": [
+          {
+            "name": "company",
+            "dataType": "string",
+            "sourceColumn": "company",
+            "summarizeBy": "none",
+            "lineageTag": "1802b207-bf87-5e25-9ee0-071fd1ecb795"
+          },
+          {
+            "name": "premium_growth",
+            "dataType": "double",
+            "sourceColumn": "premium_growth",
+            "summarizeBy": "none",
+            "lineageTag": "a2023f7d-c09e-59cc-bd98-682f6c51f622",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "pat_growth",
+            "dataType": "double",
+            "sourceColumn": "pat_growth",
+            "summarizeBy": "none",
+            "lineageTag": "07b794bc-bbb0-5387-a453-829ddad04f13",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "solvency_change",
+            "dataType": "double",
+            "sourceColumn": "solvency_change",
+            "summarizeBy": "none",
+            "lineageTag": "474a1af7-09a5-5be4-ae3d-ed3858064eb0",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "growth",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\growth.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"premium_growth\", \"pat_growth\", \"solvency_change\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"company\", type text}, {\"premium_growth\", type number}, {\"pat_growth\", type number}, {\"solvency_change\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"company\", \"premium_growth\", \"pat_growth\", \"solvency_change\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "financial_position",
+        "lineageTag": "8d9fcdb1-1963-52a4-90c9-6760ab054a65",
+        "columns": [
+          {
+            "name": "item",
+            "dataType": "string",
+            "sourceColumn": "item",
+            "summarizeBy": "none",
+            "lineageTag": "77a173a1-aefe-50a9-9343-543b86302a60"
+          },
+          {
+            "name": "amount",
+            "dataType": "double",
+            "sourceColumn": "amount",
+            "summarizeBy": "none",
+            "lineageTag": "22b65c9f-9b70-5ef2-8b7a-ba8a8b75e75d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "financial_position",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\financial_position.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"amount\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"item\", type text}, {\"amount\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"item\", \"amount\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "pricing",
+        "lineageTag": "50077ca1-de17-5ae0-abe2-d0f20448bccc",
+        "columns": [
+          {
+            "name": "line",
+            "dataType": "string",
+            "sourceColumn": "line",
+            "summarizeBy": "none",
+            "lineageTag": "bc9a323f-4dc6-5dc2-a327-41804bbcea56"
+          },
+          {
+            "name": "pure_premium",
+            "dataType": "double",
+            "sourceColumn": "pure_premium",
+            "summarizeBy": "none",
+            "lineageTag": "98e7e190-1486-50d5-9572-47fdd3a5d933",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "expense_loading",
+            "dataType": "double",
+            "sourceColumn": "expense_loading",
+            "summarizeBy": "none",
+            "lineageTag": "63b8e952-eb39-59b6-bd87-cce5eb4495e1",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "profit_loading",
+            "dataType": "double",
+            "sourceColumn": "profit_loading",
+            "summarizeBy": "none",
+            "lineageTag": "f6e3d845-384a-55fa-af68-d10f2f77fda8",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "loaded_premium",
+            "dataType": "double",
+            "sourceColumn": "loaded_premium",
+            "summarizeBy": "none",
+            "lineageTag": "285cfef2-c35f-5900-830d-62bb54fd3f37",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Pure premium",
+            "expression": "SELECTEDVALUE('pricing'[pure_premium])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "fa71bca4-f81b-5c8f-8991-efe2ab0003bc"
+          },
+          {
+            "name": "M9 Loaded premium",
+            "expression": "SELECTEDVALUE('pricing'[loaded_premium])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "fd286fd3-ba5c-5944-a476-1bfa0ef40628"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "pricing",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\pricing.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"pure_premium\", \"expense_loading\", \"profit_loading\", \"loaded_premium\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"line\", type text}, {\"pure_premium\", type number}, {\"expense_loading\", type number}, {\"profit_loading\", type number}, {\"loaded_premium\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"line\", \"pure_premium\", \"expense_loading\", \"profit_loading\", \"loaded_premium\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "benefits",
+        "lineageTag": "8519e651-e539-59b2-9729-bf2a2c2b4182",
+        "columns": [
+          {
+            "name": "cover",
+            "dataType": "string",
+            "sourceColumn": "cover",
+            "summarizeBy": "none",
+            "lineageTag": "1350c375-d9c3-54de-89ff-08b40dc5bf1b"
+          },
+          {
+            "name": "bill",
+            "dataType": "double",
+            "sourceColumn": "bill",
+            "summarizeBy": "none",
+            "lineageTag": "f3e5ec7b-6088-514d-adf2-0320e45f93d1",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "deductible",
+            "dataType": "double",
+            "sourceColumn": "deductible",
+            "summarizeBy": "none",
+            "lineageTag": "f66182f6-d958-55cd-9ead-1fea3112ad6d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "coinsurance",
+            "dataType": "double",
+            "sourceColumn": "coinsurance",
+            "summarizeBy": "none",
+            "lineageTag": "e291747d-bc57-58e8-906d-6e83209dffa5",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "policy_limit",
+            "dataType": "double",
+            "sourceColumn": "policy_limit",
+            "summarizeBy": "none",
+            "lineageTag": "d5b16fb6-6965-5b16-945f-e66bce8c6ed5",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "payable",
+            "dataType": "double",
+            "sourceColumn": "payable",
+            "summarizeBy": "none",
+            "lineageTag": "f6b7ffda-f8a5-5fad-82d2-1b3fa3d44244",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "customer_cost",
+            "dataType": "double",
+            "sourceColumn": "customer_cost",
+            "summarizeBy": "none",
+            "lineageTag": "585552f2-e078-52b0-9270-3454f879cda1",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "benefits",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\benefits.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"bill\", \"deductible\", \"coinsurance\", \"policy_limit\", \"payable\", \"customer_cost\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"cover\", type text}, {\"bill\", type number}, {\"deductible\", type number}, {\"coinsurance\", type number}, {\"policy_limit\", type number}, {\"payable\", type number}, {\"customer_cost\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"cover\", \"bill\", \"deductible\", \"coinsurance\", \"policy_limit\", \"payable\", \"customer_cost\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "life",
+        "lineageTag": "118b1c90-fcef-5a9e-9094-dfa2fb7dec37",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "double",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "lineageTag": "dc8d62d9-5214-560d-a90d-3d941ad03faf",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "age",
+            "dataType": "double",
+            "sourceColumn": "age",
+            "summarizeBy": "none",
+            "lineageTag": "e3697083-b113-5300-a83a-04a8f9f31969",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "qx",
+            "dataType": "double",
+            "sourceColumn": "qx",
+            "summarizeBy": "none",
+            "lineageTag": "6e732caf-1ef7-58d0-ba52-8e4ee87d7e23",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "survival_start",
+            "dataType": "double",
+            "sourceColumn": "survival_start",
+            "summarizeBy": "none",
+            "lineageTag": "b7b2d6a5-b9ed-53f6-9846-8598704651df",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "death_prob",
+            "dataType": "double",
+            "sourceColumn": "death_prob",
+            "summarizeBy": "none",
+            "lineageTag": "fea85672-a516-5bd1-a9bb-895254d588fc",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "survival_end",
+            "dataType": "double",
+            "sourceColumn": "survival_end",
+            "summarizeBy": "none",
+            "lineageTag": "a2604e0f-ab5b-5b86-8458-29dd46bc015b",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "pv_benefit",
+            "dataType": "double",
+            "sourceColumn": "pv_benefit",
+            "summarizeBy": "none",
+            "lineageTag": "4ee6de2b-79e0-53cc-9097-66891bcc36fd",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "pv_premium_factor",
+            "dataType": "double",
+            "sourceColumn": "pv_premium_factor",
+            "summarizeBy": "none",
+            "lineageTag": "30c63f39-1beb-5440-b512-9c35461abe58",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Mortality qx",
+            "expression": "SELECTEDVALUE('life'[qx])",
+            "formatString": "0.00%",
+            "lineageTag": "ec2f874c-a3c1-5588-a48d-d724661ca0f1"
+          },
+          {
+            "name": "M9 Survival end",
+            "expression": "SELECTEDVALUE('life'[survival_end])",
+            "formatString": "0.00%",
+            "lineageTag": "ee456c20-86ec-5548-9f43-4f58857a866a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "life",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\life.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"year\", \"age\", \"qx\", \"survival_start\", \"death_prob\", \"survival_end\", \"pv_benefit\", \"pv_premium_factor\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"year\", type number}, {\"age\", type number}, {\"qx\", type number}, {\"survival_start\", type number}, {\"death_prob\", type number}, {\"survival_end\", type number}, {\"pv_benefit\", type number}, {\"pv_premium_factor\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"year\", \"age\", \"qx\", \"survival_start\", \"death_prob\", \"survival_end\", \"pv_benefit\", \"pv_premium_factor\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "life_sensitivity",
+        "lineageTag": "0ff9a52f-00a2-595a-820a-de2b574c40ee",
+        "columns": [
+          {
+            "name": "mortality_multiplier",
+            "dataType": "double",
+            "sourceColumn": "mortality_multiplier",
+            "summarizeBy": "none",
+            "lineageTag": "90e11bf5-20f3-583a-820f-117abeb7bfcd",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "discount_rate",
+            "dataType": "double",
+            "sourceColumn": "discount_rate",
+            "summarizeBy": "none",
+            "lineageTag": "36092cdb-3843-52a5-9405-108702439b13",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "net_premium",
+            "dataType": "double",
+            "sourceColumn": "net_premium",
+            "summarizeBy": "none",
+            "lineageTag": "a383f785-4b70-5d50-9b76-1b27acfd0d3f",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "gross_premium",
+            "dataType": "double",
+            "sourceColumn": "gross_premium",
+            "summarizeBy": "none",
+            "lineageTag": "d0e96874-2dd7-501c-a3f3-1ab6b9ca038f",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "life_sensitivity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\life_sensitivity.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"mortality_multiplier\", \"discount_rate\", \"net_premium\", \"gross_premium\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"mortality_multiplier\", type number}, {\"discount_rate\", type number}, {\"net_premium\", type number}, {\"gross_premium\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"mortality_multiplier\", \"discount_rate\", \"net_premium\", \"gross_premium\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "lines",
+        "lineageTag": "f6f5efb9-0a2e-567f-b570-ff12769d6550",
+        "columns": [
+          {
+            "name": "line",
+            "dataType": "string",
+            "sourceColumn": "line",
+            "summarizeBy": "none",
+            "lineageTag": "6c6a5663-0d2f-5101-8b6d-779c72fc4d98"
+          },
+          {
+            "name": "exposure",
+            "dataType": "double",
+            "sourceColumn": "exposure",
+            "summarizeBy": "none",
+            "lineageTag": "20672877-3af5-546d-9673-40fe29ab1889",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "claims",
+            "dataType": "double",
+            "sourceColumn": "claims",
+            "summarizeBy": "none",
+            "lineageTag": "5c5777fc-18c9-5908-8f5c-4f453bd70210",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "incurred",
+            "dataType": "double",
+            "sourceColumn": "incurred",
+            "summarizeBy": "none",
+            "lineageTag": "8d694dbd-3232-5381-8fff-3ca314cfa812",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "earned_premium",
+            "dataType": "double",
+            "sourceColumn": "earned_premium",
+            "summarizeBy": "none",
+            "lineageTag": "66ee959b-1c68-5ce9-a85c-0e7f00a9c49c",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "expenses",
+            "dataType": "double",
+            "sourceColumn": "expenses",
+            "summarizeBy": "none",
+            "lineageTag": "1497d507-7223-5d85-bcfd-fcef3d1fad13",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "frequency",
+            "dataType": "double",
+            "sourceColumn": "frequency",
+            "summarizeBy": "none",
+            "lineageTag": "63573a3a-b9fa-5e89-a41b-6a5eae63ec85",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "severity",
+            "dataType": "double",
+            "sourceColumn": "severity",
+            "summarizeBy": "none",
+            "lineageTag": "e792f76a-96e8-5195-ad65-69ad467f57b0",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "pure_premium",
+            "dataType": "double",
+            "sourceColumn": "pure_premium",
+            "summarizeBy": "none",
+            "lineageTag": "83379462-c0fd-5074-b218-6dfce5b2fc36",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "loss_ratio",
+            "dataType": "double",
+            "sourceColumn": "loss_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "d7417abf-1e71-5f0a-8464-7bdf1a8f5af3",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expense_ratio",
+            "dataType": "double",
+            "sourceColumn": "expense_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "15b22fff-1256-54ca-a91f-51cdf78423c7",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "combined_ratio",
+            "dataType": "double",
+            "sourceColumn": "combined_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "ee05651f-e19d-5e26-a34b-bf47f71503e1",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "underwriting_profit",
+            "dataType": "double",
+            "sourceColumn": "underwriting_profit",
+            "summarizeBy": "none",
+            "lineageTag": "91c4c985-00e6-5e27-af0b-86ea9e556c22",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Claim frequency",
+            "expression": "SELECTEDVALUE('lines'[frequency])",
+            "formatString": "0.00%",
+            "lineageTag": "623880bb-5686-5b1a-a88a-315ce04bc803"
+          },
+          {
+            "name": "M9 Line loss ratio",
+            "expression": "SELECTEDVALUE('lines'[loss_ratio])",
+            "formatString": "0.00%",
+            "lineageTag": "fd86815a-a615-5b8b-8c99-a351735c065c"
+          },
+          {
+            "name": "M9 Line expense ratio",
+            "expression": "SELECTEDVALUE('lines'[expense_ratio])",
+            "formatString": "0.00%",
+            "lineageTag": "5a0b5d3e-6582-54b8-b770-a24a755830c0"
+          },
+          {
+            "name": "M9 Line combined ratio",
+            "expression": "SELECTEDVALUE('lines'[combined_ratio])",
+            "formatString": "0.00%",
+            "lineageTag": "29ed224e-0fa8-5c33-9498-5dd0f776e4a8"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "lines",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\lines.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"exposure\", \"claims\", \"incurred\", \"earned_premium\", \"expenses\", \"frequency\", \"severity\", \"pure_premium\", \"loss_ratio\", \"expense_ratio\", \"combined_ratio\", \"underwriting_profit\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"line\", type text}, {\"exposure\", type number}, {\"claims\", type number}, {\"incurred\", type number}, {\"earned_premium\", type number}, {\"expenses\", type number}, {\"frequency\", type number}, {\"severity\", type number}, {\"pure_premium\", type number}, {\"loss_ratio\", type number}, {\"expense_ratio\", type number}, {\"combined_ratio\", type number}, {\"underwriting_profit\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"line\", \"exposure\", \"claims\", \"incurred\", \"earned_premium\", \"expenses\", \"frequency\", \"severity\", \"pure_premium\", \"loss_ratio\", \"expense_ratio\", \"combined_ratio\", \"underwriting_profit\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "triangle",
+        "lineageTag": "d29b2e69-70b0-5e43-bf86-e2c548bd7f73",
+        "columns": [
+          {
+            "name": "accident_year",
+            "dataType": "double",
+            "sourceColumn": "accident_year",
+            "summarizeBy": "none",
+            "lineageTag": "3c8a7b34-9e7f-5671-bb28-2092601df956",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "d12",
+            "dataType": "double",
+            "sourceColumn": "d12",
+            "summarizeBy": "none",
+            "lineageTag": "f3a5a952-7118-50ba-af4f-56a2db6a0c1d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "d24",
+            "dataType": "double",
+            "sourceColumn": "d24",
+            "summarizeBy": "none",
+            "lineageTag": "cd5e73e8-d502-5407-8a49-3778fdb92c9f",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "d36",
+            "dataType": "double",
+            "sourceColumn": "d36",
+            "summarizeBy": "none",
+            "lineageTag": "76b6f5d8-c30a-5dee-9333-b8a235eb6f67",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "d48",
+            "dataType": "double",
+            "sourceColumn": "d48",
+            "summarizeBy": "none",
+            "lineageTag": "71a3f9b5-b270-5e45-8c39-47d51d904139",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "d60",
+            "dataType": "double",
+            "sourceColumn": "d60",
+            "summarizeBy": "none",
+            "lineageTag": "d6c6645c-c16f-50a3-a17d-11293b75767a",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "triangle",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\triangle.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"accident_year\", \"d12\", \"d24\", \"d36\", \"d48\", \"d60\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"accident_year\", type number}, {\"d12\", type number}, {\"d24\", type number}, {\"d36\", type number}, {\"d48\", type number}, {\"d60\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"accident_year\", \"d12\", \"d24\", \"d36\", \"d48\", \"d60\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "factors",
+        "lineageTag": "5232ef78-50b6-5ae0-9bdc-55c6e6c83963",
+        "columns": [
+          {
+            "name": "age_from",
+            "dataType": "double",
+            "sourceColumn": "age_from",
+            "summarizeBy": "none",
+            "lineageTag": "bd0a5d1c-1ee7-57a8-8426-cde0831d9175",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "age_to",
+            "dataType": "double",
+            "sourceColumn": "age_to",
+            "summarizeBy": "none",
+            "lineageTag": "caaf55cc-0801-536a-b270-6c55bb6f04f5",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "denominator",
+            "dataType": "double",
+            "sourceColumn": "denominator",
+            "summarizeBy": "none",
+            "lineageTag": "1bc09a3d-307b-5d61-8c2e-5b7465013876",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "numerator",
+            "dataType": "double",
+            "sourceColumn": "numerator",
+            "summarizeBy": "none",
+            "lineageTag": "af1d1243-a988-5d41-94a1-57ed3cc8483a",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "factor",
+            "dataType": "double",
+            "sourceColumn": "factor",
+            "summarizeBy": "none",
+            "lineageTag": "909df2e6-4b7c-5f95-984b-16c63c2a06e5",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "factors",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\factors.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"age_from\", \"age_to\", \"denominator\", \"numerator\", \"factor\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"age_from\", type number}, {\"age_to\", type number}, {\"denominator\", type number}, {\"numerator\", type number}, {\"factor\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"age_from\", \"age_to\", \"denominator\", \"numerator\", \"factor\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "reserves",
+        "lineageTag": "97bd5639-e8ef-5b57-8ac8-a4968b149e6e",
+        "columns": [
+          {
+            "name": "accident_year",
+            "dataType": "double",
+            "sourceColumn": "accident_year",
+            "summarizeBy": "none",
+            "lineageTag": "447c1cce-eab6-53e6-8458-2f4d387f3f74",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "latest_age",
+            "dataType": "double",
+            "sourceColumn": "latest_age",
+            "summarizeBy": "none",
+            "lineageTag": "0faeb343-b21a-558d-b573-9018677c195d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "latest_paid",
+            "dataType": "double",
+            "sourceColumn": "latest_paid",
+            "summarizeBy": "none",
+            "lineageTag": "894b084e-e6f5-56aa-9db7-ad0ec1ebf46f",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "cdf",
+            "dataType": "double",
+            "sourceColumn": "cdf",
+            "summarizeBy": "none",
+            "lineageTag": "ce57f939-ed05-508c-a3b3-e739452bf7f4",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "ultimate",
+            "dataType": "double",
+            "sourceColumn": "ultimate",
+            "summarizeBy": "none",
+            "lineageTag": "123b615b-ec0f-5da5-b249-ae686b7a51cd",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "outstanding",
+            "dataType": "double",
+            "sourceColumn": "outstanding",
+            "summarizeBy": "none",
+            "lineageTag": "e8b50d24-205d-51f8-8fbd-ccdf89991a8b",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Latest paid",
+            "expression": "SELECTEDVALUE('reserves'[latest_paid])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "c3bbc216-6381-5e33-aaf8-7c89b343aacd"
+          },
+          {
+            "name": "M9 Ultimate claims",
+            "expression": "SELECTEDVALUE('reserves'[ultimate])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "b71b530e-a950-5035-a5f0-4c2a03d8beee"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "reserves",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\reserves.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"accident_year\", \"latest_age\", \"latest_paid\", \"cdf\", \"ultimate\", \"outstanding\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"accident_year\", type number}, {\"latest_age\", type number}, {\"latest_paid\", type number}, {\"cdf\", type number}, {\"ultimate\", type number}, {\"outstanding\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"accident_year\", \"latest_age\", \"latest_paid\", \"cdf\", \"ultimate\", \"outstanding\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "treaties",
+        "lineageTag": "2857f202-9e11-5ef1-9dd3-02d5f6396960",
+        "columns": [
+          {
+            "name": "treaty",
+            "dataType": "string",
+            "sourceColumn": "treaty",
+            "summarizeBy": "none",
+            "lineageTag": "34a5429a-b952-5ba0-8221-3f36af6327d9"
+          },
+          {
+            "name": "premium",
+            "dataType": "double",
+            "sourceColumn": "premium",
+            "summarizeBy": "none",
+            "lineageTag": "0bacfc53-3c57-53cd-b718-8810d88a1d57",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "claims",
+            "dataType": "double",
+            "sourceColumn": "claims",
+            "summarizeBy": "none",
+            "lineageTag": "0d6cb937-27d6-57d1-93c4-e030b74be22c",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "expenses",
+            "dataType": "double",
+            "sourceColumn": "expenses",
+            "summarizeBy": "none",
+            "lineageTag": "e2d4317d-2baa-5f96-a59c-07f21b18d513",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "profit",
+            "dataType": "double",
+            "sourceColumn": "profit",
+            "summarizeBy": "none",
+            "lineageTag": "bf029f98-2b09-55d3-8ebd-4c962112f37e",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "combined_ratio",
+            "dataType": "double",
+            "sourceColumn": "combined_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "ae083848-7b5b-533a-bdb6-f2aeaca06efe",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Treaty premium",
+            "expression": "SELECTEDVALUE('treaties'[premium])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "1a8680dd-fed7-5e61-8e8a-76dd761f2ac5"
+          },
+          {
+            "name": "M9 Treaty claims",
+            "expression": "SELECTEDVALUE('treaties'[claims])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "1225e763-394b-5f6f-80a3-132f44f299b0"
+          },
+          {
+            "name": "M9 Treaty profit",
+            "expression": "SELECTEDVALUE('treaties'[profit])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "52d3a72a-8fdb-5900-8a96-210bacae5bc6"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "treaties",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\treaties.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"premium\", \"claims\", \"expenses\", \"profit\", \"combined_ratio\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"treaty\", type text}, {\"premium\", type number}, {\"claims\", type number}, {\"expenses\", type number}, {\"profit\", type number}, {\"combined_ratio\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"treaty\", \"premium\", \"claims\", \"expenses\", \"profit\", \"combined_ratio\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "crop",
+        "lineageTag": "eebd982d-2cca-51f7-9ca0-56600d5684f3",
+        "columns": [
+          {
+            "name": "insurance_unit",
+            "dataType": "string",
+            "sourceColumn": "insurance_unit",
+            "summarizeBy": "none",
+            "lineageTag": "b0edaa6c-ee4f-555a-9ad5-55cd5f0ce918"
+          },
+          {
+            "name": "crop",
+            "dataType": "string",
+            "sourceColumn": "crop",
+            "summarizeBy": "none",
+            "lineageTag": "7b29ad36-72f9-5efd-9539-b905d594699c"
+          },
+          {
+            "name": "season",
+            "dataType": "string",
+            "sourceColumn": "season",
+            "summarizeBy": "none",
+            "lineageTag": "c5b25cec-5d71-58d2-9fe8-8040bf7db086"
+          },
+          {
+            "name": "hectares",
+            "dataType": "double",
+            "sourceColumn": "hectares",
+            "summarizeBy": "none",
+            "lineageTag": "0028d3be-7914-50ee-985c-063ce44437be",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "scale_per_ha",
+            "dataType": "double",
+            "sourceColumn": "scale_per_ha",
+            "summarizeBy": "none",
+            "lineageTag": "35de54df-58ab-529a-bbf0-2d6b3257fd57",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "y1",
+            "dataType": "double",
+            "sourceColumn": "y1",
+            "summarizeBy": "none",
+            "lineageTag": "e2e18d69-fb06-5e16-b058-d3f66321d09b",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "y2",
+            "dataType": "double",
+            "sourceColumn": "y2",
+            "summarizeBy": "none",
+            "lineageTag": "d702cf1f-544f-5f70-b7b5-008fe44cdf9e",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "y3",
+            "dataType": "double",
+            "sourceColumn": "y3",
+            "summarizeBy": "none",
+            "lineageTag": "552f76ab-38e4-57ec-8635-723a2ecdc6b0",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "y4",
+            "dataType": "double",
+            "sourceColumn": "y4",
+            "summarizeBy": "none",
+            "lineageTag": "a01ef667-bf22-519a-80db-89e3a9823009",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "y5",
+            "dataType": "double",
+            "sourceColumn": "y5",
+            "summarizeBy": "none",
+            "lineageTag": "50660834-6f7a-5eee-8c2b-95d6791ad55d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "y6",
+            "dataType": "double",
+            "sourceColumn": "y6",
+            "summarizeBy": "none",
+            "lineageTag": "76ce40bf-4671-5a8f-871b-4372a003039b",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "y7",
+            "dataType": "double",
+            "sourceColumn": "y7",
+            "summarizeBy": "none",
+            "lineageTag": "bc8d94e5-8108-5f48-b28e-a1c324bb2fae",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "indemnity",
+            "dataType": "double",
+            "sourceColumn": "indemnity",
+            "summarizeBy": "none",
+            "lineageTag": "c952b75a-976a-551c-9226-af70faf91358",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "actual_yield",
+            "dataType": "double",
+            "sourceColumn": "actual_yield",
+            "summarizeBy": "none",
+            "lineageTag": "e5929bf0-2bce-54be-a649-65cb07216246",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "actuarial_rate",
+            "dataType": "double",
+            "sourceColumn": "actuarial_rate",
+            "summarizeBy": "none",
+            "lineageTag": "81dd83e1-c0a2-553f-b10c-86bc77ce45ba",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "farmer_cap",
+            "dataType": "double",
+            "sourceColumn": "farmer_cap",
+            "summarizeBy": "none",
+            "lineageTag": "37878b1d-6770-5c41-b5ea-af6136b168be",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "threshold_yield",
+            "dataType": "double",
+            "sourceColumn": "threshold_yield",
+            "summarizeBy": "none",
+            "lineageTag": "6ffab956-d3f8-5702-ae16-84c44afed3d9",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "sum_insured",
+            "dataType": "double",
+            "sourceColumn": "sum_insured",
+            "summarizeBy": "none",
+            "lineageTag": "ff2c57fd-a3fc-5a6d-9039-edd189f09f19",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "total_premium",
+            "dataType": "double",
+            "sourceColumn": "total_premium",
+            "summarizeBy": "none",
+            "lineageTag": "637cc121-d83c-5233-9d3c-3e38f12c8ecd",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "farmer_premium",
+            "dataType": "double",
+            "sourceColumn": "farmer_premium",
+            "summarizeBy": "none",
+            "lineageTag": "2674b029-19d6-58d3-9267-c445d0a0df4d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "subsidy_proxy",
+            "dataType": "double",
+            "sourceColumn": "subsidy_proxy",
+            "summarizeBy": "none",
+            "lineageTag": "42b9a47b-1655-568f-9403-28a3e7641a7d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "claim",
+            "dataType": "double",
+            "sourceColumn": "claim",
+            "summarizeBy": "none",
+            "lineageTag": "4e530fa1-488d-5c52-80b9-199277b691c0",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Crop claim",
+            "expression": "SELECTEDVALUE('crop'[claim])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "94a7f40f-fc6a-5324-95b3-c55ca0586da6"
+          },
+          {
+            "name": "M9 Farmer premium",
+            "expression": "SELECTEDVALUE('crop'[farmer_premium])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "020ee928-9096-537c-820a-a0c9f01c0153"
+          },
+          {
+            "name": "M9 Subsidy proxy",
+            "expression": "SELECTEDVALUE('crop'[subsidy_proxy])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "885ee2b9-324f-570f-a255-c125450f2140"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "crop",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\crop.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"hectares\", \"scale_per_ha\", \"y1\", \"y2\", \"y3\", \"y4\", \"y5\", \"y6\", \"y7\", \"indemnity\", \"actual_yield\", \"actuarial_rate\", \"farmer_cap\", \"threshold_yield\", \"sum_insured\", \"total_premium\", \"farmer_premium\", \"subsidy_proxy\", \"claim\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"insurance_unit\", type text}, {\"crop\", type text}, {\"season\", type text}, {\"hectares\", type number}, {\"scale_per_ha\", type number}, {\"y1\", type number}, {\"y2\", type number}, {\"y3\", type number}, {\"y4\", type number}, {\"y5\", type number}, {\"y6\", type number}, {\"y7\", type number}, {\"indemnity\", type number}, {\"actual_yield\", type number}, {\"actuarial_rate\", type number}, {\"farmer_cap\", type number}, {\"threshold_yield\", type number}, {\"sum_insured\", type number}, {\"total_premium\", type number}, {\"farmer_premium\", type number}, {\"subsidy_proxy\", type number}, {\"claim\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"insurance_unit\", \"crop\", \"season\", \"hectares\", \"scale_per_ha\", \"y1\", \"y2\", \"y3\", \"y4\", \"y5\", \"y6\", \"y7\", \"indemnity\", \"actual_yield\", \"actuarial_rate\", \"farmer_cap\", \"threshold_yield\", \"sum_insured\", \"total_premium\", \"farmer_premium\", \"subsidy_proxy\", \"claim\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "capital",
+        "lineageTag": "97adfb55-2d52-5396-bc93-abd163d258dd",
+        "columns": [
+          {
+            "name": "claim_shock",
+            "dataType": "double",
+            "sourceColumn": "claim_shock",
+            "summarizeBy": "none",
+            "lineageTag": "c73f0059-921f-5f1e-93ef-8f4d01482769",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "available_capital",
+            "dataType": "double",
+            "sourceColumn": "available_capital",
+            "summarizeBy": "none",
+            "lineageTag": "c442fa10-834a-5750-ba0b-906214124a3c",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "required_capital",
+            "dataType": "double",
+            "sourceColumn": "required_capital",
+            "summarizeBy": "none",
+            "lineageTag": "33aaa91c-2033-5213-87fd-3d7859e83c5c",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "solvency_proxy",
+            "dataType": "double",
+            "sourceColumn": "solvency_proxy",
+            "summarizeBy": "none",
+            "lineageTag": "c248924b-448f-54ce-9dd0-dc31bfeba1bc",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "buffer_to_1_5",
+            "dataType": "double",
+            "sourceColumn": "buffer_to_1_5",
+            "summarizeBy": "none",
+            "lineageTag": "d4ba96f5-88ae-5f47-bbc2-731e3de87067",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Solvency stress",
+            "expression": "SELECTEDVALUE('capital'[solvency_proxy])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "a2613594-1273-585f-94cb-c28c206d739f"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "capital",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\capital.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"claim_shock\", \"available_capital\", \"required_capital\", \"solvency_proxy\", \"buffer_to_1_5\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"claim_shock\", type number}, {\"available_capital\", type number}, {\"required_capital\", type number}, {\"solvency_proxy\", type number}, {\"buffer_to_1_5\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"claim_shock\", \"available_capital\", \"required_capital\", \"solvency_proxy\", \"buffer_to_1_5\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "simulation",
+        "lineageTag": "ac0315f4-dcaa-57be-a8e8-06e0b020b9a5",
+        "columns": [
+          {
+            "name": "path",
+            "dataType": "double",
+            "sourceColumn": "path",
+            "summarizeBy": "none",
+            "lineageTag": "47253047-44b3-51ca-a587-9fb6364a8331",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "claim_count",
+            "dataType": "double",
+            "sourceColumn": "claim_count",
+            "summarizeBy": "none",
+            "lineageTag": "70a9c906-935e-5839-9e9d-083c2a026457",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "gross_loss",
+            "dataType": "double",
+            "sourceColumn": "gross_loss",
+            "summarizeBy": "none",
+            "lineageTag": "f9d582e8-85f4-5c35-92d5-4728839a9b2b",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "xl_recovery",
+            "dataType": "double",
+            "sourceColumn": "xl_recovery",
+            "summarizeBy": "none",
+            "lineageTag": "b5f50fc4-6228-5e0e-b907-d7fa01739cb2",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "net_loss",
+            "dataType": "double",
+            "sourceColumn": "net_loss",
+            "summarizeBy": "none",
+            "lineageTag": "208af9cf-fb06-5388-ba2b-9353b9823b3c",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "gross_cost",
+            "dataType": "double",
+            "sourceColumn": "gross_cost",
+            "summarizeBy": "none",
+            "lineageTag": "a4604f1c-5165-5d3e-916d-20d850d3bb1c",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "net_cost",
+            "dataType": "double",
+            "sourceColumn": "net_cost",
+            "summarizeBy": "none",
+            "lineageTag": "5c6e9617-f0eb-5a88-9990-4126ffc17d23",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "simulation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\simulation.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"path\", \"claim_count\", \"gross_loss\", \"xl_recovery\", \"net_loss\", \"gross_cost\", \"net_cost\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"path\", type number}, {\"claim_count\", type number}, {\"gross_loss\", type number}, {\"xl_recovery\", type number}, {\"net_loss\", type number}, {\"gross_cost\", type number}, {\"net_cost\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"path\", \"claim_count\", \"gross_loss\", \"xl_recovery\", \"net_loss\", \"gross_cost\", \"net_cost\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "sim_summary",
+        "lineageTag": "bf4d8a2b-4202-5986-8101-f77b6d9572f0",
+        "columns": [
+          {
+            "name": "scenario",
+            "dataType": "string",
+            "sourceColumn": "scenario",
+            "summarizeBy": "none",
+            "lineageTag": "30e32063-a65b-5b09-97ec-3cf4b423cc39"
+          },
+          {
+            "name": "paths",
+            "dataType": "double",
+            "sourceColumn": "paths",
+            "summarizeBy": "none",
+            "lineageTag": "6c892733-3b14-5576-b641-ba0378fcf00d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "mean_cost",
+            "dataType": "double",
+            "sourceColumn": "mean_cost",
+            "summarizeBy": "none",
+            "lineageTag": "aead3741-898f-5ea8-baf6-83a0e261deda",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "std_cost",
+            "dataType": "double",
+            "sourceColumn": "std_cost",
+            "summarizeBy": "none",
+            "lineageTag": "4b3a1ba1-2185-5317-a9b9-840001cbec55",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "p95",
+            "dataType": "double",
+            "sourceColumn": "p95",
+            "summarizeBy": "none",
+            "lineageTag": "6597f5ae-56c7-5401-b24d-1cad7953e869",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "p99",
+            "dataType": "double",
+            "sourceColumn": "p99",
+            "summarizeBy": "none",
+            "lineageTag": "537141cc-77a9-58e3-a647-3e59885f26e8",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "tail_mean_99",
+            "dataType": "double",
+            "sourceColumn": "tail_mean_99",
+            "summarizeBy": "none",
+            "lineageTag": "a963e17d-d6ca-50c7-bae7-c270036a14fe",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "prob_cost_above_premium",
+            "dataType": "double",
+            "sourceColumn": "prob_cost_above_premium",
+            "summarizeBy": "none",
+            "lineageTag": "c31da129-c0b9-5899-bedd-425359f61edf",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Mean cost",
+            "expression": "SELECTEDVALUE('sim_summary'[mean_cost])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "ef2cfc90-65e4-5b04-903f-f32b0a2f1c15"
+          },
+          {
+            "name": "M9 Tail cost P99",
+            "expression": "SELECTEDVALUE('sim_summary'[p99])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "a7958323-46d1-56f9-b0e6-d83eea91af57"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "sim_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\sim_summary.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"paths\", \"mean_cost\", \"std_cost\", \"p95\", \"p99\", \"tail_mean_99\", \"prob_cost_above_premium\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"scenario\", type text}, {\"paths\", type number}, {\"mean_cost\", type number}, {\"std_cost\", type number}, {\"p95\", type number}, {\"p99\", type number}, {\"tail_mean_99\", type number}, {\"prob_cost_above_premium\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"scenario\", \"paths\", \"mean_cost\", \"std_cost\", \"p95\", \"p99\", \"tail_mean_99\", \"prob_cost_above_premium\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "claims",
+        "lineageTag": "ea431967-a582-5fd2-b00f-c59912bf27e7",
+        "columns": [
+          {
+            "name": "claim_id",
+            "dataType": "string",
+            "sourceColumn": "claim_id",
+            "summarizeBy": "none",
+            "lineageTag": "682eac3a-0ab4-55d2-ae5b-3c99c36b06c6"
+          },
+          {
+            "name": "split",
+            "dataType": "string",
+            "sourceColumn": "split",
+            "summarizeBy": "none",
+            "lineageTag": "748e7ea6-cba6-587a-b3ab-d38fb0591c59"
+          },
+          {
+            "name": "policy_limit",
+            "dataType": "double",
+            "sourceColumn": "policy_limit",
+            "summarizeBy": "none",
+            "lineageTag": "fbb7dfde-1ca9-5c8e-b64a-88a1223f9ded",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "claim_amount",
+            "dataType": "double",
+            "sourceColumn": "claim_amount",
+            "summarizeBy": "none",
+            "lineageTag": "c9470c4c-3dab-590a-befa-4902f180992d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "amount_ratio",
+            "dataType": "double",
+            "sourceColumn": "amount_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "0b777f5a-3bb8-5b92-a1d0-b7f9208cb60f",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "report_days",
+            "dataType": "double",
+            "sourceColumn": "report_days",
+            "summarizeBy": "none",
+            "lineageTag": "4634f4b7-fd3b-5eda-96aa-69dd4e0deb49",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "missing_docs",
+            "dataType": "double",
+            "sourceColumn": "missing_docs",
+            "summarizeBy": "none",
+            "lineageTag": "97f08e7d-0c9e-537f-8144-fc5f878fece6",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "duplicate_ref",
+            "dataType": "double",
+            "sourceColumn": "duplicate_ref",
+            "summarizeBy": "none",
+            "lineageTag": "b5c7646c-f74c-558e-a85c-93b7b76d712c",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "injected_label",
+            "dataType": "double",
+            "sourceColumn": "injected_label",
+            "summarizeBy": "none",
+            "lineageTag": "658da55f-804b-5a0d-ad49-c4b826bb3df3",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "distance",
+            "dataType": "double",
+            "sourceColumn": "distance",
+            "summarizeBy": "none",
+            "lineageTag": "0b3db4df-e854-558e-be16-40b9bc7adabb",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "rule_flag",
+            "dataType": "double",
+            "sourceColumn": "rule_flag",
+            "summarizeBy": "none",
+            "lineageTag": "95d8b6fe-6c9b-56a3-bd59-8780e7f2178d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "ml_flag",
+            "dataType": "double",
+            "sourceColumn": "ml_flag",
+            "summarizeBy": "none",
+            "lineageTag": "040e8fba-e393-5b39-9896-8c808077e834",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "claims",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\claims.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"policy_limit\", \"claim_amount\", \"amount_ratio\", \"report_days\", \"missing_docs\", \"duplicate_ref\", \"injected_label\", \"distance\", \"rule_flag\", \"ml_flag\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"claim_id\", type text}, {\"split\", type text}, {\"policy_limit\", type number}, {\"claim_amount\", type number}, {\"amount_ratio\", type number}, {\"report_days\", type number}, {\"missing_docs\", type number}, {\"duplicate_ref\", type number}, {\"injected_label\", type number}, {\"distance\", type number}, {\"rule_flag\", type number}, {\"ml_flag\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"claim_id\", \"split\", \"policy_limit\", \"claim_amount\", \"amount_ratio\", \"report_days\", \"missing_docs\", \"duplicate_ref\", \"injected_label\", \"distance\", \"rule_flag\", \"ml_flag\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ml_metrics",
+        "lineageTag": "fa522dcb-0ccd-58b3-be5f-6ffe105bfc40",
+        "columns": [
+          {
+            "name": "method",
+            "dataType": "string",
+            "sourceColumn": "method",
+            "summarizeBy": "none",
+            "lineageTag": "25281d9c-f03d-54c4-a235-c823f25b493a"
+          },
+          {
+            "name": "tp",
+            "dataType": "double",
+            "sourceColumn": "tp",
+            "summarizeBy": "none",
+            "lineageTag": "3896103d-5893-5ca7-9e8b-bf1ae533c91e",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "fp",
+            "dataType": "double",
+            "sourceColumn": "fp",
+            "summarizeBy": "none",
+            "lineageTag": "82601fb7-2564-539c-b111-fa2682e1b1dc",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "fn",
+            "dataType": "double",
+            "sourceColumn": "fn",
+            "summarizeBy": "none",
+            "lineageTag": "4cd38545-10f0-54c8-a67a-360fb620eac1",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "tn",
+            "dataType": "double",
+            "sourceColumn": "tn",
+            "summarizeBy": "none",
+            "lineageTag": "99f8e856-4ad9-51b0-9bd7-9e0767f116fe",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "precision",
+            "dataType": "double",
+            "sourceColumn": "precision",
+            "summarizeBy": "none",
+            "lineageTag": "37dc2955-c473-536d-8a12-25de917e9c37",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "recall",
+            "dataType": "double",
+            "sourceColumn": "recall",
+            "summarizeBy": "none",
+            "lineageTag": "52970daa-15e6-5947-bb6f-23a88ea4f0fb",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "f1",
+            "dataType": "double",
+            "sourceColumn": "f1",
+            "summarizeBy": "none",
+            "lineageTag": "a16a72c2-74b6-55e7-972c-ee83ee4a8635",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Precision",
+            "expression": "SELECTEDVALUE('ml_metrics'[precision])",
+            "formatString": "0.00%",
+            "lineageTag": "c8c1af09-3196-57b3-805b-e0da86c38bba"
+          },
+          {
+            "name": "M9 Recall",
+            "expression": "SELECTEDVALUE('ml_metrics'[recall])",
+            "formatString": "0.00%",
+            "lineageTag": "a91d48d8-9ecd-5839-845e-c0561e444900"
+          },
+          {
+            "name": "M9 F1",
+            "expression": "SELECTEDVALUE('ml_metrics'[f1])",
+            "formatString": "0.00%",
+            "lineageTag": "6df71101-f8ef-5cae-bec1-2215f422e4b7"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ml_metrics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\ml_metrics.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"tp\", \"fp\", \"fn\", \"tn\", \"precision\", \"recall\", \"f1\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"method\", type text}, {\"tp\", type number}, {\"fp\", type number}, {\"fn\", type number}, {\"tn\", type number}, {\"precision\", type number}, {\"recall\", type number}, {\"f1\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"method\", \"tp\", \"fp\", \"fn\", \"tn\", \"precision\", \"recall\", \"f1\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "summary",
+        "lineageTag": "4b377c84-026f-55a3-a84e-5b5bde87ca01",
+        "columns": [
+          {
+            "name": "metric",
+            "dataType": "string",
+            "sourceColumn": "metric",
+            "summarizeBy": "none",
+            "lineageTag": "b0cbded2-b76d-5243-97bd-56bec775702e"
+          },
+          {
+            "name": "value",
+            "dataType": "double",
+            "sourceColumn": "value",
+            "summarizeBy": "none",
+            "lineageTag": "02819e13-d68b-59cd-85db-039f35570467",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Life net premium",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"life_net\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "c811a063-bc22-5c5c-a1cd-64a503e814c6"
+          },
+          {
+            "name": "M9 Life gross premium",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"life_gross\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "898a05f1-39e2-5bee-b0e4-b9b4a144d64b"
+          },
+          {
+            "name": "M9 Life survival",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"life_survival\")",
+            "formatString": "0.00%",
+            "lineageTag": "ac1b9900-0d88-5b55-b502-e53e75be608b"
+          },
+          {
+            "name": "M9 Outstanding reserve",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"reserve_total\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "ce9254d5-dcf4-5352-8de8-bd51d569d1e8"
+          },
+          {
+            "name": "M9 Gross combined",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"gross_combined\")",
+            "formatString": "0.00%",
+            "lineageTag": "aa5f946f-cc47-5af5-9713-3b2458756ef2"
+          },
+          {
+            "name": "M9 Gross underwriting profit",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"gross_profit\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "5b69b966-1940-581c-944f-bf951df42527"
+          },
+          {
+            "name": "M9 Base solvency",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"solvency_base\")",
+            "formatString": "0.00\"x\"",
+            "lineageTag": "9744c2c4-5f2c-53d6-bc18-966a62917d80"
+          },
+          {
+            "name": "M9 Net combined",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"net_combined\")",
+            "formatString": "0.00%",
+            "lineageTag": "8f140c1f-cef1-5b23-8bf1-8103f43ea764"
+          },
+          {
+            "name": "M9 Crop claim total",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"crop_claim\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "75bb9b16-2f5d-5ad8-82c5-dffdb71c23ea"
+          },
+          {
+            "name": "M9 Crop premium total",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"crop_premium\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "4f327690-57ae-5c63-8921-e330f5559bf3"
+          },
+          {
+            "name": "M9 Gross P99",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"sim_p99\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "a862f2e7-34f0-5adb-907d-47e413c2b8c9"
+          },
+          {
+            "name": "M9 XOL P99",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"xl_p99\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "1bf09b7b-8e31-5e1b-9554-55d3063fb4f0"
+          },
+          {
+            "name": "M9 Test records",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"test_records\")",
+            "formatString": "0",
+            "lineageTag": "66a916d0-bcdc-53c7-bb0d-599b8ac3aa2b"
+          },
+          {
+            "name": "M9 Test positives",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"test_positives\")",
+            "formatString": "0",
+            "lineageTag": "e7905eef-178b-5ac5-97ad-775fa0b559b6"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\summary.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"value\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"metric\", type text}, {\"value\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"metric\", \"value\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "sources",
+        "lineageTag": "39199732-a6c2-5bcc-a631-b00c4dd0ce12",
+        "columns": [
+          {
+            "name": "source_id",
+            "dataType": "string",
+            "sourceColumn": "source_id",
+            "summarizeBy": "none",
+            "lineageTag": "1c0dda65-d620-5477-b89c-1b2aad849394"
+          },
+          {
+            "name": "scope",
+            "dataType": "string",
+            "sourceColumn": "scope",
+            "summarizeBy": "none",
+            "lineageTag": "8cdafb26-aa16-5124-8f91-681325e194a8"
+          },
+          {
+            "name": "url",
+            "dataType": "string",
+            "sourceColumn": "url",
+            "summarizeBy": "none",
+            "lineageTag": "3bb3bd4e-1ca6-5cb5-b644-4c15f227107c"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "sources",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\sources.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"source_id\", type text}, {\"scope\", type text}, {\"url\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"source_id\", \"scope\", \"url\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "validation",
+        "lineageTag": "d0aa5bd1-3fb1-5ec5-afba-c5ce8011730e",
+        "columns": [
+          {
+            "name": "check_name",
+            "dataType": "string",
+            "sourceColumn": "check_name",
+            "summarizeBy": "none",
+            "lineageTag": "e590f5a3-d8e7-50ec-8039-276b43c3734b"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "lineageTag": "04cbecef-a69d-52ca-ad58-869d96807f22"
+          },
+          {
+            "name": "detail",
+            "dataType": "string",
+            "sourceColumn": "detail",
+            "summarizeBy": "none",
+            "lineageTag": "2d65f4fe-ade6-5e8b-89c2-fbd597a56084"
+          }
+        ],
+        "measures": [
+          {
+            "name": "M9 Checks",
+            "expression": "COUNTROWS('validation')",
+            "formatString": "0",
+            "lineageTag": "d7feffae-43ae-5f8b-bf47-9af3e3386bdb"
+          },
+          {
+            "name": "M9 Passed checks",
+            "expression": "CALCULATE(COUNTROWS('validation'), 'validation'[status] = \"PASS\")",
+            "formatString": "0",
+            "lineageTag": "20071342-c391-5eac-aa79-e9532d120c33"
+          },
+          {
+            "name": "M9 Failed checks",
+            "expression": "[M9 Checks] - [M9 Passed checks]",
+            "formatString": "0",
+            "lineageTag": "dd912e34-2e18-5b92-a43c-07084f7f205d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "validation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module9_Final\\output\\validation.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"check_name\", type text}, {\"status\", type text}, {\"detail\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"check_name\", \"status\", \"detail\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"history\", \"industry\", \"growth\", \"financial_position\", \"pricing\", \"benefits\", \"life\", \"life_sensitivity\", \"lines\", \"triangle\", \"factors\", \"reserves\", \"treaties\", \"crop\", \"capital\", \"simulation\", \"sim_summary\", \"claims\", \"ml_metrics\", \"summary\", \"sources\", \"validation\"]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "da59d4456efb57c2b456",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 20000,
+    "width": 608.0,
+    "height": 235,
+    "tabOrder": 20000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "triangle"
+                    }
+                  },
+                  "Property": "accident_year"
+                }
+              },
+              "queryRef": "triangle.accident_year",
+              "nativeQueryRef": "accident_year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "triangle"
+                    }
+                  },
+                  "Property": "d12"
+                }
+              },
+              "queryRef": "triangle.d12",
+              "nativeQueryRef": "d12"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "triangle"
+                    }
+                  },
+                  "Property": "d24"
+                }
+              },
+              "queryRef": "triangle.d24",
+              "nativeQueryRef": "d24"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "triangle"
+                    }
+                  },
+                  "Property": "d36"
+                }
+              },
+              "queryRef": "triangle.d36",
+              "nativeQueryRef": "d36"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "triangle"
+                    }
+                  },
+                  "Property": "d48"
+                }
+              },
+              "queryRef": "triangle.d48",
+              "nativeQueryRef": "d48"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "triangle"
+                    }
+                  },
+                  "Property": "d60"
+                }
+              },
+              "queryRef": "triangle.d60",
+              "nativeQueryRef": "d60"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Observed paid triangle'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

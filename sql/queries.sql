@@ -1,0 +1,15 @@
+SELECT company,period,premium_cr,pat_cr,combined_ratio,solvency_ratio FROM history ORDER BY company,period;
+SELECT * FROM growth;
+SELECT * FROM industry;
+SELECT SUM(pv_benefit) AS epv,SUM(pv_premium_factor) AS annuity,SUM(pv_benefit)/SUM(pv_premium_factor) AS annual_net_premium FROM life;
+SELECT * FROM life_sensitivity ORDER BY mortality_multiplier,discount_rate;
+SELECT line,frequency,severity,pure_premium,combined_ratio,underwriting_profit FROM lines;
+SELECT * FROM pricing;
+SELECT * FROM factors;
+SELECT SUM(latest_paid) AS paid,SUM(ultimate) AS ultimate,SUM(outstanding) AS reserve FROM reserves;
+SELECT * FROM treaties;
+SELECT * FROM capital;
+SELECT crop,sum_insured,farmer_premium,subsidy_proxy,claim FROM crop;
+SELECT * FROM sim_summary;
+SELECT method,tp,fp,fn,tn,precision,recall,f1 FROM ml_metrics;
+SELECT status,COUNT(*) AS checks FROM validation GROUP BY status;

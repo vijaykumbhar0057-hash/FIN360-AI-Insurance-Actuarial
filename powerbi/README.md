@@ -1,0 +1,2 @@
+# Native PBIP
+Prepared PBIR visual definitions and model.bim semantic model use the structure previously used in Module 8. Twelve pages, 49 visuals, 22 CSV-backed tables, 43 uniquely prefixed measures. No joins are required for the isolated scenarios; visual category and measure fields share the same table. Installer uses absolute paths for this installation. The public source copy uses C:\FIN360_AI\FIN360_Module9_Final\output. Open PBIP, refresh, save PBIX and export PDF in Power BI Desktop. Structure and name collisions are tested; native renderer not available here.

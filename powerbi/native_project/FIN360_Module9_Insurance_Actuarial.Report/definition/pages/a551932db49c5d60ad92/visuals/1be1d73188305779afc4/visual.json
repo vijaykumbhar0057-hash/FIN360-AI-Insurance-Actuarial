@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "1be1d73188305779afc4",
+  "position": {
+    "x": 640.0,
+    "y": 465,
+    "z": 21000,
+    "width": 608.0,
+    "height": 235,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factors"
+                    }
+                  },
+                  "Property": "age_from"
+                }
+              },
+              "queryRef": "factors.age_from",
+              "nativeQueryRef": "age_from"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factors"
+                    }
+                  },
+                  "Property": "age_to"
+                }
+              },
+              "queryRef": "factors.age_to",
+              "nativeQueryRef": "age_to"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factors"
+                    }
+                  },
+                  "Property": "factor"
+                }
+              },
+              "queryRef": "factors.factor",
+              "nativeQueryRef": "factor"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Volume-weighted factors'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

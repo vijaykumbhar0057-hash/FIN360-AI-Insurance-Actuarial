@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "2bfc63f1007558bab804",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 44000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 44000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "ml_metrics.method",
+              "nativeQueryRef": "method"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "tp"
+                }
+              },
+              "queryRef": "ml_metrics.tp",
+              "nativeQueryRef": "tp"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "fp"
+                }
+              },
+              "queryRef": "ml_metrics.fp",
+              "nativeQueryRef": "fp"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "fn"
+                }
+              },
+              "queryRef": "ml_metrics.fn",
+              "nativeQueryRef": "fn"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "tn"
+                }
+              },
+              "queryRef": "ml_metrics.tn",
+              "nativeQueryRef": "tn"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "precision"
+                }
+              },
+              "queryRef": "ml_metrics.precision",
+              "nativeQueryRef": "precision"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "recall"
+                }
+              },
+              "queryRef": "ml_metrics.recall",
+              "nativeQueryRef": "recall"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_metrics"
+                    }
+                  },
+                  "Property": "f1"
+                }
+              },
+              "queryRef": "ml_metrics.f1",
+              "nativeQueryRef": "f1"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Confusion matrices; no real fraud labels'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

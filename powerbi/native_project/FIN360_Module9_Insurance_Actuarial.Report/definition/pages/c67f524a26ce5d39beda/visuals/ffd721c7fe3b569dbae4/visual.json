@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ffd721c7fe3b569dbae4",
+  "position": {
+    "x": 20.0,
+    "y": 125,
+    "z": 31000,
+    "width": 1228.0,
+    "height": 325,
+    "tabOrder": 31000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "treaty"
+                }
+              },
+              "queryRef": "treaties.treaty",
+              "nativeQueryRef": "treaty"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "M9 Treaty premium"
+                }
+              },
+              "queryRef": "treaties.M9 Treaty premium",
+              "nativeQueryRef": "M9 Treaty premium"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "M9 Treaty claims"
+                }
+              },
+              "queryRef": "treaties.M9 Treaty claims",
+              "nativeQueryRef": "M9 Treaty claims"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "treaties"
+                    }
+                  },
+                  "Property": "M9 Treaty profit"
+                }
+              },
+              "queryRef": "treaties.M9 Treaty profit",
+              "nativeQueryRef": "M9 Treaty profit"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "treaties"
+                  }
+                },
+                "Property": "treaty"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gross vs quota share | INR'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

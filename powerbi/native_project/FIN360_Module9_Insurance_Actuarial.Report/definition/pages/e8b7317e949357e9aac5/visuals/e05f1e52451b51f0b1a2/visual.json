@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "e05f1e52451b51f0b1a2",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 40000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 40000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "sim_summary.scenario",
+              "nativeQueryRef": "scenario"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "paths"
+                }
+              },
+              "queryRef": "sim_summary.paths",
+              "nativeQueryRef": "paths"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "mean_cost"
+                }
+              },
+              "queryRef": "sim_summary.mean_cost",
+              "nativeQueryRef": "mean_cost"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "p95"
+                }
+              },
+              "queryRef": "sim_summary.p95",
+              "nativeQueryRef": "p95"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "p99"
+                }
+              },
+              "queryRef": "sim_summary.p99",
+              "nativeQueryRef": "p99"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "tail_mean_99"
+                }
+              },
+              "queryRef": "sim_summary.tail_mean_99",
+              "nativeQueryRef": "tail_mean_99"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "prob_cost_above_premium"
+                }
+              },
+              "queryRef": "sim_summary.prob_cost_above_premium",
+              "nativeQueryRef": "prob_cost_above_premium"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'3,000 paired paths; hypothetical frequency and severity'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

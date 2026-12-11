@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "af3a600e378f55229512",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 13000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "life_sensitivity"
+                    }
+                  },
+                  "Property": "mortality_multiplier"
+                }
+              },
+              "queryRef": "life_sensitivity.mortality_multiplier",
+              "nativeQueryRef": "mortality_multiplier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "life_sensitivity"
+                    }
+                  },
+                  "Property": "discount_rate"
+                }
+              },
+              "queryRef": "life_sensitivity.discount_rate",
+              "nativeQueryRef": "discount_rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "life_sensitivity"
+                    }
+                  },
+                  "Property": "net_premium"
+                }
+              },
+              "queryRef": "life_sensitivity.net_premium",
+              "nativeQueryRef": "net_premium"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "life_sensitivity"
+                    }
+                  },
+                  "Property": "gross_premium"
+                }
+              },
+              "queryRef": "life_sensitivity.gross_premium",
+              "nativeQueryRef": "gross_premium"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pricing sensitivity; independent scenarios'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

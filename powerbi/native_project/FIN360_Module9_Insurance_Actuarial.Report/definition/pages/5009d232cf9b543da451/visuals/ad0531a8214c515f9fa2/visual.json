@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ad0531a8214c515f9fa2",
+  "position": {
+    "x": 640.0,
+    "y": 352,
+    "z": 17000,
+    "width": 608.0,
+    "height": 348,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "benefits"
+                    }
+                  },
+                  "Property": "cover"
+                }
+              },
+              "queryRef": "benefits.cover",
+              "nativeQueryRef": "cover"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "benefits"
+                    }
+                  },
+                  "Property": "bill"
+                }
+              },
+              "queryRef": "benefits.bill",
+              "nativeQueryRef": "bill"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "benefits"
+                    }
+                  },
+                  "Property": "deductible"
+                }
+              },
+              "queryRef": "benefits.deductible",
+              "nativeQueryRef": "deductible"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "benefits"
+                    }
+                  },
+                  "Property": "coinsurance"
+                }
+              },
+              "queryRef": "benefits.coinsurance",
+              "nativeQueryRef": "coinsurance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "benefits"
+                    }
+                  },
+                  "Property": "policy_limit"
+                }
+              },
+              "queryRef": "benefits.policy_limit",
+              "nativeQueryRef": "policy_limit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "benefits"
+                    }
+                  },
+                  "Property": "payable"
+                }
+              },
+              "queryRef": "benefits.payable",
+              "nativeQueryRef": "payable"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Deductible and coinsurance examples'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

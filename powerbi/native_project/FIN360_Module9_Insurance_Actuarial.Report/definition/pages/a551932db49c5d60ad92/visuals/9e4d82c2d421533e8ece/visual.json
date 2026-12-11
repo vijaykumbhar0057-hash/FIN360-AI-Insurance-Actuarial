@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9e4d82c2d421533e8ece",
+  "position": {
+    "x": 20.0,
+    "y": 125,
+    "z": 19000,
+    "width": 1228.0,
+    "height": 325,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reserves"
+                    }
+                  },
+                  "Property": "accident_year"
+                }
+              },
+              "queryRef": "reserves.accident_year",
+              "nativeQueryRef": "accident_year"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reserves"
+                    }
+                  },
+                  "Property": "M9 Latest paid"
+                }
+              },
+              "queryRef": "reserves.M9 Latest paid",
+              "nativeQueryRef": "M9 Latest paid"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reserves"
+                    }
+                  },
+                  "Property": "M9 Ultimate claims"
+                }
+              },
+              "queryRef": "reserves.M9 Ultimate claims",
+              "nativeQueryRef": "M9 Ultimate claims"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "reserves"
+                  }
+                },
+                "Property": "accident_year"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Paid and ultimate claims | INR'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

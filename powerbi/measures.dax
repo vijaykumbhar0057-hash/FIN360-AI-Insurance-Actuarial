@@ -1,0 +1,128 @@
+// Table: history
+M9 Lombard premium = CALCULATE(MAX('history'[premium_cr]), 'history'[company] = "ICICI Lombard")
+
+// Table: history
+M9 Lombard combined = CALCULATE(MAX('history'[combined_ratio]), 'history'[company] = "ICICI Lombard")
+
+// Table: history
+M9 LIC premium = CALCULATE(MAX('history'[premium_cr]), 'history'[company] = "LIC")
+
+// Table: history
+M9 LIC VNB = CALCULATE(MAX('history'[vnb_cr]), 'history'[company] = "LIC")
+
+// Table: pricing
+M9 Pure premium = SELECTEDVALUE('pricing'[pure_premium])
+
+// Table: pricing
+M9 Loaded premium = SELECTEDVALUE('pricing'[loaded_premium])
+
+// Table: life
+M9 Mortality qx = SELECTEDVALUE('life'[qx])
+
+// Table: life
+M9 Survival end = SELECTEDVALUE('life'[survival_end])
+
+// Table: lines
+M9 Claim frequency = SELECTEDVALUE('lines'[frequency])
+
+// Table: lines
+M9 Line loss ratio = SELECTEDVALUE('lines'[loss_ratio])
+
+// Table: lines
+M9 Line expense ratio = SELECTEDVALUE('lines'[expense_ratio])
+
+// Table: lines
+M9 Line combined ratio = SELECTEDVALUE('lines'[combined_ratio])
+
+// Table: reserves
+M9 Latest paid = SELECTEDVALUE('reserves'[latest_paid])
+
+// Table: reserves
+M9 Ultimate claims = SELECTEDVALUE('reserves'[ultimate])
+
+// Table: treaties
+M9 Treaty premium = SELECTEDVALUE('treaties'[premium])
+
+// Table: treaties
+M9 Treaty claims = SELECTEDVALUE('treaties'[claims])
+
+// Table: treaties
+M9 Treaty profit = SELECTEDVALUE('treaties'[profit])
+
+// Table: crop
+M9 Crop claim = SELECTEDVALUE('crop'[claim])
+
+// Table: crop
+M9 Farmer premium = SELECTEDVALUE('crop'[farmer_premium])
+
+// Table: crop
+M9 Subsidy proxy = SELECTEDVALUE('crop'[subsidy_proxy])
+
+// Table: capital
+M9 Solvency stress = SELECTEDVALUE('capital'[solvency_proxy])
+
+// Table: sim_summary
+M9 Mean cost = SELECTEDVALUE('sim_summary'[mean_cost])
+
+// Table: sim_summary
+M9 Tail cost P99 = SELECTEDVALUE('sim_summary'[p99])
+
+// Table: ml_metrics
+M9 Precision = SELECTEDVALUE('ml_metrics'[precision])
+
+// Table: ml_metrics
+M9 Recall = SELECTEDVALUE('ml_metrics'[recall])
+
+// Table: ml_metrics
+M9 F1 = SELECTEDVALUE('ml_metrics'[f1])
+
+// Table: summary
+M9 Life net premium = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "life_net")
+
+// Table: summary
+M9 Life gross premium = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "life_gross")
+
+// Table: summary
+M9 Life survival = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "life_survival")
+
+// Table: summary
+M9 Outstanding reserve = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "reserve_total")
+
+// Table: summary
+M9 Gross combined = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "gross_combined")
+
+// Table: summary
+M9 Gross underwriting profit = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "gross_profit")
+
+// Table: summary
+M9 Base solvency = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "solvency_base")
+
+// Table: summary
+M9 Net combined = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "net_combined")
+
+// Table: summary
+M9 Crop claim total = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "crop_claim")
+
+// Table: summary
+M9 Crop premium total = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "crop_premium")
+
+// Table: summary
+M9 Gross P99 = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "sim_p99")
+
+// Table: summary
+M9 XOL P99 = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "xl_p99")
+
+// Table: summary
+M9 Test records = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "test_records")
+
+// Table: summary
+M9 Test positives = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "test_positives")
+
+// Table: validation
+M9 Checks = COUNTROWS('validation')
+
+// Table: validation
+M9 Passed checks = CALCULATE(COUNTROWS('validation'), 'validation'[status] = "PASS")
+
+// Table: validation
+M9 Failed checks = [M9 Checks] - [M9 Passed checks]

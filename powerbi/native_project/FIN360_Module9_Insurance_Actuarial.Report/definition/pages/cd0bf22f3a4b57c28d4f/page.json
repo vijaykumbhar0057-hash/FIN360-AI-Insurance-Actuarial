@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "cd0bf22f3a4b57c28d4f",
+  "displayName": "02 | Life insurance and industry",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720
+}

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "db417bc852365d569674",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 36000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 36000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "insurance_unit"
+                }
+              },
+              "queryRef": "crop.insurance_unit",
+              "nativeQueryRef": "insurance_unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "crop"
+                }
+              },
+              "queryRef": "crop.crop",
+              "nativeQueryRef": "crop"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "season"
+                }
+              },
+              "queryRef": "crop.season",
+              "nativeQueryRef": "season"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "threshold_yield"
+                }
+              },
+              "queryRef": "crop.threshold_yield",
+              "nativeQueryRef": "threshold_yield"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "actual_yield"
+                }
+              },
+              "queryRef": "crop.actual_yield",
+              "nativeQueryRef": "actual_yield"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "sum_insured"
+                }
+              },
+              "queryRef": "crop.sum_insured",
+              "nativeQueryRef": "sum_insured"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "claim"
+                }
+              },
+              "queryRef": "crop.claim",
+              "nativeQueryRef": "claim"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Illustrative yields and notified-area formula'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

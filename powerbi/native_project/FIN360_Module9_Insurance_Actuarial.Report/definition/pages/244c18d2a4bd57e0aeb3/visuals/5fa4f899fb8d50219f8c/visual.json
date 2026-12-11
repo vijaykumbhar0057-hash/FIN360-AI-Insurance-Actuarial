@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "5fa4f899fb8d50219f8c",
+  "position": {
+    "x": 20.0,
+    "y": 125,
+    "z": 35000,
+    "width": 1228.0,
+    "height": 325,
+    "tabOrder": 35000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "crop"
+                }
+              },
+              "queryRef": "crop.crop",
+              "nativeQueryRef": "crop"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "M9 Crop claim"
+                }
+              },
+              "queryRef": "crop.M9 Crop claim",
+              "nativeQueryRef": "M9 Crop claim"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "M9 Farmer premium"
+                }
+              },
+              "queryRef": "crop.M9 Farmer premium",
+              "nativeQueryRef": "M9 Farmer premium"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crop"
+                    }
+                  },
+                  "Property": "M9 Subsidy proxy"
+                }
+              },
+              "queryRef": "crop.M9 Subsidy proxy",
+              "nativeQueryRef": "M9 Subsidy proxy"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "crop"
+                  }
+                },
+                "Property": "crop"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Area yield claim | INR'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

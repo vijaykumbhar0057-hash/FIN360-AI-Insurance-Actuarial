@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "e783d6dfa85d501a9de5",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 29000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 29000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "capital"
+                    }
+                  },
+                  "Property": "claim_shock"
+                }
+              },
+              "queryRef": "capital.claim_shock",
+              "nativeQueryRef": "claim_shock"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "capital"
+                    }
+                  },
+                  "Property": "available_capital"
+                }
+              },
+              "queryRef": "capital.available_capital",
+              "nativeQueryRef": "available_capital"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "capital"
+                    }
+                  },
+                  "Property": "required_capital"
+                }
+              },
+              "queryRef": "capital.required_capital",
+              "nativeQueryRef": "required_capital"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "capital"
+                    }
+                  },
+                  "Property": "solvency_proxy"
+                }
+              },
+              "queryRef": "capital.solvency_proxy",
+              "nativeQueryRef": "solvency_proxy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "capital"
+                    }
+                  },
+                  "Property": "buffer_to_1_5"
+                }
+              },
+              "queryRef": "capital.buffer_to_1_5",
+              "nativeQueryRef": "buffer_to_1_5"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stress scenarios; not regulatory capital computation'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "2a4056f7de8d5751b90d",
+  "position": {
+    "x": 20.0,
+    "y": 125,
+    "z": 39000,
+    "width": 1228.0,
+    "height": 325,
+    "tabOrder": 39000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "sim_summary.scenario",
+              "nativeQueryRef": "scenario"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "M9 Mean cost"
+                }
+              },
+              "queryRef": "sim_summary.M9 Mean cost",
+              "nativeQueryRef": "M9 Mean cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sim_summary"
+                    }
+                  },
+                  "Property": "M9 Tail cost P99"
+                }
+              },
+              "queryRef": "sim_summary.M9 Tail cost P99",
+              "nativeQueryRef": "M9 Tail cost P99"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "sim_summary"
+                  }
+                },
+                "Property": "scenario"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Simulated mean and tail cost | INR'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
